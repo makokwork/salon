@@ -19,10 +19,10 @@
 
         <ul class="list-group mt-4">
             <li class="list-group-item list-group-item-primary">
-                <a href="#">Услуги</a>
+                <a href="services">Услуги</a>
             </li>
             <li class="list-group-item list-group-item-info">
-                <a href="#">Мастера</a>
+                <a href="masters">Мастера</a>
             </li>
         </ul>
 
