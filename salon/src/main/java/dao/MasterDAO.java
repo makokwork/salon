@@ -57,4 +57,42 @@ public class MasterDAO {
             e.printStackTrace();
         }
     }
+    
+    public void delete(Long id) {
+        try {
+            Connection conn = DbConnectionBuilder.getConnection();
+
+            String sql = "DELETE FROM masters WHERE id = ?";
+            PreparedStatement ps = conn.prepareStatement(sql);
+
+            ps.setLong(1, id);
+            ps.executeUpdate();
+
+            conn.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    
+    public void update(Master m) {
+        try {
+            Connection conn = DbConnectionBuilder.getConnection();
+
+            String sql = "UPDATE masters SET fullname=?, position=?, phone=? WHERE id=?";
+            PreparedStatement ps = conn.prepareStatement(sql);
+
+            ps.setString(1, m.getFullName());
+            ps.setString(2, m.getPosition());
+            ps.setString(3, m.getPhone());
+            ps.setLong(4, m.getId());
+
+            ps.executeUpdate();
+
+            conn.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

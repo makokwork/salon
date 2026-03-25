@@ -50,11 +50,13 @@ List<Service> services = (List<Service>) request.getAttribute("services");
                     <td><%= s.getDuration() %> мин</td>
 
                     <td>
-                        <a href="#" class="btn btn-outline-primary btn-sm">✏️</a>
+                        <a href="editservice?id=<%= s.getId() %>" class="btn btn-outline-primary btn-sm">✏️</a>
                     </td>
 
                     <td>
-                        <a href="#" class="btn btn-outline-danger btn-sm">🗑</a>
+                        <a href="deleteservice?id=<%= s.getId() %>" 
+   						onclick="return confirm('Удалить услугу?')" 
+   						class="btn btn-outline-danger btn-sm">🗑</a>
                     </td>
                 </tr>
                 <%

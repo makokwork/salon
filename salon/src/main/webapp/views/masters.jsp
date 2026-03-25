@@ -50,11 +50,13 @@ List<Master> masters = (List<Master>) request.getAttribute("masters");
                     <td><%= m.getPhone() %></td>
 
                     <td>
-                        <a href="#" class="btn btn-outline-primary btn-sm">✏️</a>
+                        <a href="editmaster?id=<%= m.getId() %>" class="btn btn-outline-primary btn-sm">✏️</a>
                     </td>
 
                     <td>
-                        <a href="#" class="btn btn-outline-danger btn-sm">🗑</a>
+                        <a href="deletemaster?id=<%= m.getId() %>" 
+   						onclick="return confirm('Удалить мастера?')" 
+   						class="btn btn-outline-danger btn-sm">🗑</a>
                     </td>
                 </tr>
                 <%
