@@ -1,11 +1,9 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
+<%@ page import="java.util.List" %>
 <%@ page import="domain.Service" %>
 
 <%
-Service s1 = new Service(1L, "Стрижка", 1000, 60);
-Service s2 = new Service(2L, "Окрашивание", 2000, 120);
-
-Service[] services = new Service[]{s1, s2};
+List<Service> services = (List<Service>) request.getAttribute("services");
 %>
 
 <!DOCTYPE html>
@@ -14,11 +12,12 @@ Service[] services = new Service[]{s1, s2};
     <meta charset="UTF-8">
     <title>Услуги</title>
 
-   
     <link rel="stylesheet" href="css/bootstrap.min.css">
 </head>
 <body>
+
 <jsp:include page="/views/header.jsp" />
+
 <div class="container-fluid mt-4">
 
     <div class="row">
@@ -97,7 +96,9 @@ Service[] services = new Service[]{s1, s2};
     </div>
 
 </div>
+
 <jsp:include page="/views/footer.jsp" />
+
 <script src="js/bootstrap.bundle.min.js"></script>
 
 </body>

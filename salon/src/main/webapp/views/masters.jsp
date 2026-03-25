@@ -1,11 +1,9 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
+<%@ page import="java.util.List" %>
 <%@ page import="domain.Master" %>
 
 <%
-Master m1 = new Master(1L, "Иванов Иван", "Парикмахер", "123456");
-Master m2 = new Master(2L, "Петров Петр", "Барбер", "987654");
-
-Master[] masters = new Master[]{m1, m2};
+List<Master> masters = (List<Master>) request.getAttribute("masters");
 %>
 
 <!DOCTYPE html>
@@ -17,12 +15,14 @@ Master[] masters = new Master[]{m1, m2};
     <link rel="stylesheet" href="css/bootstrap.min.css">
 </head>
 <body>
+
 <jsp:include page="/views/header.jsp" />
+
 <div class="container-fluid mt-4">
 
     <div class="row">
 
-      
+       
         <div class="col-8 border bg-light p-3">
 
             <h3>Список мастеров</h3>
@@ -65,7 +65,7 @@ Master[] masters = new Master[]{m1, m2};
 
         </div>
 
-      
+       
         <div class="col-4 border p-3">
 
             <h3>Новый мастер</h3>
@@ -96,7 +96,9 @@ Master[] masters = new Master[]{m1, m2};
     </div>
 
 </div>
+
 <jsp:include page="/views/footer.jsp" />
+
 <script src="js/bootstrap.bundle.min.js"></script>
 
 </body>

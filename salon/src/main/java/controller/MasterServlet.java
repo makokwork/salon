@@ -1,5 +1,6 @@
 package controller;
 
+import dao.MasterDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -12,6 +13,10 @@ public class MasterServlet extends HttpServlet {
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
+        MasterDAO dao = new MasterDAO();
+
+        request.setAttribute("masters", dao.findAll());
 
         request.getRequestDispatcher("/views/masters.jsp").forward(request, response);
     }
