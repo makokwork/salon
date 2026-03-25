@@ -4,6 +4,7 @@ import domain.Service;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.sql.PreparedStatement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,5 +36,25 @@ public class ServiceDAO {
         }
 
         return list;
+    }
+
+    public void insert(Service s) {
+        try {
+            Connection conn = DbConnectionBuilder.getConnection();
+
+            String sql = "INSERT INTO services (name, price, duration) VALUES (?, ?, ?)";
+            PreparedStatement ps = conn.prepareStatement(sql);
+
+            ps.setString(1, s.getName());
+            ps.setDouble(2, s.getPrice());
+            ps.setInt(3, s.getDuration());
+
+            ps.executeUpdate();
+
+            conn.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

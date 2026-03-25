@@ -4,6 +4,7 @@ import domain.Master;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.sql.PreparedStatement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,5 +36,25 @@ public class MasterDAO {
         }
 
         return list;
+    }
+
+    public void insert(Master m) {
+        try {
+            Connection conn = DbConnectionBuilder.getConnection();
+
+            String sql = "INSERT INTO masters (fullname, position, phone) VALUES (?, ?, ?)";
+            PreparedStatement ps = conn.prepareStatement(sql);
+
+            ps.setString(1, m.getFullName());
+            ps.setString(2, m.getPosition());
+            ps.setString(3, m.getPhone());
+
+            ps.executeUpdate();
+
+            conn.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
